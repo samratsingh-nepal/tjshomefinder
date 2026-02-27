@@ -1,0 +1,96 @@
+tjshomefinder/
+├── public/                      # Static assets (images, fonts, etc.)
+│   ├── images/
+│   └── favicon.ico
+├── src/
+│   ├── app/                     # Next.js App Router (routes & API)
+│   │   ├── (auth)/               # Auth-related routes group
+│   │   │   ├── login/
+│   │   │   │   └── page.tsx
+│   │   │   ├── register/
+│   │   │   │   └── page.tsx
+│   │   │   └── layout.tsx
+│   │   ├── (dashboard)/          # Admin dashboard (protected)
+│   │   │   ├── admin/
+│   │   │   │   ├── layout.tsx
+│   │   │   │   ├── page.tsx      # Dashboard home
+│   │   │   │   ├── properties/
+│   │   │   │   │   ├── page.tsx  # List properties
+│   │   │   │   │   ├── new/
+│   │   │   │   │   │   └── page.tsx  # Create property
+│   │   │   │   │   └── [id]/
+│   │   │   │   │       ├── page.tsx  # Edit property
+│   │   │   │   │       └── edit/
+│   │   │   │   │           └── page.tsx
+│   │   │   │   └── users/
+│   │   │   │       └── page.tsx
+│   │   ├── api/                  # API routes (Next.js handlers)
+│   │   │   ├── auth/              # Auth.js handles this automatically
+│   │   │   │   └── [...nextauth]/
+│   │   │   │       └── route.ts
+│   │   │   ├── properties/        # Property CRUD
+│   │   │   │   ├── route.ts       # GET (list) / POST
+│   │   │   │   └── [id]/
+│   │   │   │       ├── route.ts   # GET / PUT / DELETE
+│   │   │   ├── upload/            # File upload (images)
+│   │   │   │   └── route.ts
+│   │   │   └── ... (other resources)
+│   │   ├── page.tsx               # Homepage
+│   │   ├── layout.tsx             # Root layout
+│   │   ├── globals.css            # Global styles + Tailwind
+│   │   ├── error.tsx              # Error boundary
+│   │   └── not-found.tsx          # 404 page
+│   ├── components/                # Reusable UI components
+│   │   ├── ui/                     # Shadcn/ui-like base components
+│   │   │   ├── button.tsx
+│   │   │   ├── input.tsx
+│   │   │   ├── card.tsx
+│   │   │   ├── modal.tsx
+│   │   │   └── ...
+│   │   ├── forms/                  # Form components
+│   │   │   ├── property-form.tsx
+│   │   │   └── login-form.tsx
+│   │   ├── layout/                  # Layout components (header, footer)
+│   │   │   ├── header.tsx
+│   │   │   ├── footer.tsx
+│   │   │   └── sidebar.tsx
+│   │   ├── properties/              # Property-specific components
+│   │   │   ├── property-card.tsx
+│   │   │   ├── property-grid.tsx
+│   │   │   ├── property-details.tsx
+│   │   │   └── property-search.tsx
+│   │   └── shared/                  # Other shared components
+│   │       ├── pagination.tsx
+│   │       └── ...
+│   ├── lib/                         # Core utilities and configurations
+│   │   ├── prisma.ts                 # Prisma client singleton
+│   │   ├── auth.ts                    # Auth.js configuration
+│   │   ├── db.ts                       # Database helpers (if any)
+│   │   ├── validations/                # Zod schemas
+│   │   │   ├── property.ts
+│   │   │   └── auth.ts
+│   │   ├── utils.ts                    # Helper functions
+│   │   └── constants.ts                 # App constants
+│   ├── hooks/                         # Custom React hooks
+│   │   ├── use-properties.ts
+│   │   ├── use-debounce.ts
+│   │   └── ...
+│   ├── types/                          # TypeScript type definitions
+│   │   ├── index.ts
+│   │   ├── property.ts
+│   │   └── next-auth.d.ts               # Extend Auth.js types
+│   ├── middleware.ts                    # Next.js middleware (auth, redirects)
+│   └── providers/                       # React context providers
+│       ├── auth-provider.tsx
+│       └── theme-provider.tsx
+├── prisma/
+│   ├── schema.prisma                    # Database schema
+│   ├── migrations/                       # Auto-generated migrations
+│   └── seed.ts                           # Seed script
+├── .env.local                            # Environment variables
+├── .env.example
+├── tailwind.config.js
+├── postcss.config.js
+├── next.config.js
+├── tsconfig.json
+└── package.json
